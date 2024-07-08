@@ -121,3 +121,10 @@ REDIS_PASSWORD=your_secret_password
 ```bash
 docker-compose up
 ```
+
+## Build only one service
+
+```bash
+docker-compose build <service_name>
+docker-compose build chat-app
+```
