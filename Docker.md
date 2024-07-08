@@ -128,3 +128,9 @@ docker-compose up
 docker-compose build <service_name>
 docker-compose build chat-app
 ```
+
+## Rebuild All Services and Force Recreate Containers:
+
+```bash
+docker-compose up --build --force-recreate
+```
