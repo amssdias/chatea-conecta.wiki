@@ -119,7 +119,7 @@ REDIS_PASSWORD=your_secret_password
 ## Running the application
 
 ```bash
-docker-compose up
+docker-compose up --no-cache
 ```
 
 ## Build only one service
