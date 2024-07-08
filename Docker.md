@@ -112,8 +112,14 @@ services:
 
 These environment variables should be defined in a `.env` file:
 ```
-REDIS_PORT=6379
-REDIS_PASSWORD=your_secret_password
+SECRET_KEY=<secret-key>
+REDIS_PROTOCOL=<redis-protocol>
+REDIS_HOST=<redis-host>
+REDIS_PORT=<redis-port>
+REDIS_PASSWORD=<your-secret-password>
+REDIS_DB=1
+ALLOWED_HOSTS=localhost,127.0.0.1
+ENVIRON=<development/production>
 ```
 
 ## Running the application
