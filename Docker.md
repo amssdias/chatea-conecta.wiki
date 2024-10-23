@@ -112,13 +112,18 @@ The Chat App service runs the Django application. It relies on both Redis for ca
   - `DB_USER`: MySQL username (from `.env`)
   - `DB_PASSWORD`: MySQL password (from `.env`)
   - `DB_HOST`: Hostname for the database (set to `db`)
-  - `REDIS_HOST`: Hostname for Redis (set to `my-redis`)
-  - `REDIS_HOST`: Hostname for Redis (set to `my-redis`)
-  - `REDIS_HOST`: Hostname for Redis (set to `my-redis`)
-  - `REDIS_HOST`: Hostname for Redis (set to `my-redis`)
-  - `REDIS_HOST`: Hostname for Redis (set to `my-redis`)
-  - `REDIS_PORT`: Port for Redis (default: 6379)
-  - `REDIS_PASSWORD`: Password for Redis
+  - `DB_PORT`: Port for the database (set to `3306`)
+  - Redis environment variables to configure caching:
+    - `REDIS_PROTOCOL`, `REDIS_PASSWORD`, `REDIS_HOST`, `REDIS_PORT`, `DJANGO_REDIS_CACHE_DB`
+
+### Celery Worker
+
+The Celery Worker service runs background tasks for the chat application, using Redis as a message broker.
+
+- **Service Name**: `celery`
+- **Service Name**: `celery`
+
+
 
 ### Docker Compose File
 
