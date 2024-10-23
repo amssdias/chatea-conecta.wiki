@@ -65,7 +65,7 @@ docker run -p 8000:8000 --env-file .env chat-app
 
 ## Overview
 
-Docker Compose is used to define and run multi-container Docker applications. In this project, we use Docker Compose to manage the `redis` service and the `chat-app` service.
+Docker Compose is used to define and run multi-container Docker applications. In this project, Docker Compose manages multiple services, including `redi`s, `mysql`, `chat-app`, and worker services like `celery` and `celery-beat`.
 
 ## Services
 
@@ -75,21 +75,47 @@ The Redis service is used as an in-memory data structure store, primarily for ca
 
 - **Service Name**: `my-redis`
 - **Image**: `redis:7.2.4`
+- **Container Name**: `redis`
 - **Ports**: Exposes port 6379 to the host
 - **Volumes**: Mounts the custom `redis.conf` file to `/usr/local/etc/redis/redis.conf` inside the container
 - **Command**: Starts Redis with the custom configuration file
-- **Environment Variables**:
-  - `REDIS_PASSWORD`: Password for securing Redis
+
+### MySQL Database
+
+This service runs a MySQL database to store data for the Chat App.
+
+- **Service Name**: `db`
+- **Image**: `mysql`
+- **Container Name**: `mysql-db`
+- **Ports**: Exposes port 3306 to the host
+- **Volumes**:
+  - `db_data` mounted at `/var/lib/mysql` for data persistence
+- **Environment Variables:**
+  - `MYSQL_DATABASE`: Name of the database for the Chat App (set to `chat-app-db`)
+  - `MYSQL_USER`: MySQL username (from `.env`)
+  - `MYSQL_PASSWORD`: MySQL user password (from `.env`)
+  - `MYSQL_ROOT_PASSWORD`: Root password for MySQL (from `.env`)
 
 ### Chat App
 
-The Chat App service runs the Django application.
+The Chat App service runs the Django application. It relies on both Redis for caching and MySQL for data storage.
 
 - **Service Name**: `chat-app`
+- **Container Name**: `chat-app`
 - **Build Context**: Current directory (.)
 - **Ports**: Exposes port 8000 to the host
-- **Depends On**: `myredis` service to ensure Redis starts first
+- **Dockerfile**: Uses a Dockerfile from the `deployments/${ENVIRON}/Dockerfile` path
+- **Depends On**: Depends on both `my-redis` and `db` to ensure they start before the chat app
 - **Environment Variables**:
+  - `SECRET_KEY`:Django's secret key (from `.env`)
+  - `DB_NAME`: Name of the database (set to `chat-app-db`)
+  - `DB_USER`: MySQL username (from `.env`)
+  - `DB_PASSWORD`: MySQL password (from `.env`)
+  - `DB_HOST`: Hostname for the database (set to `db`)
+  - `REDIS_HOST`: Hostname for Redis (set to `my-redis`)
+  - `REDIS_HOST`: Hostname for Redis (set to `my-redis`)
+  - `REDIS_HOST`: Hostname for Redis (set to `my-redis`)
+  - `REDIS_HOST`: Hostname for Redis (set to `my-redis`)
   - `REDIS_HOST`: Hostname for Redis (set to `my-redis`)
   - `REDIS_PORT`: Port for Redis (default: 6379)
   - `REDIS_PASSWORD`: Password for Redis
