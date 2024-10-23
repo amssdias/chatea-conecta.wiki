@@ -121,8 +121,18 @@ The Chat App service runs the Django application. It relies on both Redis for ca
 The Celery Worker service runs background tasks for the chat application, using Redis as a message broker.
 
 - **Service Name**: `celery`
-- **Service Name**: `celery`
-
+- **Container Name**: `celery-worker`
+- **Build Context**: Current directory (`.`)
+- **Dockerfile**: Uses the same Dockerfile as `chat-app` from the `deployments/${ENVIRON}/Dockerfile` path
+- **Depends On:**:
+  - `my-redis`: Ensures Redis starts first
+  - `chat-app`: Ensures the Chat App service is running
+- **Volumes**: Mounts the project directory to `/usr/src/app` inside the container
+- **Environment Variables**: Similar to `chat-app`, with Redis and database configurations
+- Command: Runs the Celery worker with 4 concurrent processes:
+```shell
+celery -A chat_connect worker --loglevel=info --concurrency=4
+```
 
 
 ### Docker Compose File
@@ -134,41 +144,104 @@ version: "2"
 services:
   my-redis:
     image: redis:7.2.4
+    container_name: redis
     ports:
       - "6379:6379"
     volumes:
       - ./redis.conf:/usr/local/etc/redis/redis.conf
     command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+
+  db:
+    image: mysql
+    container_name: mysql-db
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
     environment:
-      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - MYSQL_DATABASE=chat-app-db
+      - MYSQL_USER=${MYSQL_USER}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+
   chat-app:
+    container_name: chat-app
     build:
       context: .
+      dockerfile: deployments/${ENVIRON}/Dockerfile
     ports:
       - "8000:8000"
+    volumes:
+      - .:/usr/src/app
     depends_on:
-      - myredis
+      - my-redis
+      - db
     environment:
-      - REDIS_HOST=my-redis
-      - REDIS_PORT=${REDIS_PORT}
+      - SECRET_KEY=${SECRET_KEY}
+      - DB_NAME=chat-app-db
+      - DB_USER=${MYSQL_USER}
+      - DB_PASSWORD=${MYSQL_PASSWORD}
+      - DB_HOST=db
+      - DB_PORT=3306
+      - REDIS_PROTOCOL=${REDIS_PROTOCOL}
       - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - REDIS_HOST=my-redis
+      - REDIS_PORT=6379
+      - DJANGO_REDIS_CACHE_DB=${DJANGO_REDIS_CACHE_DB}
+      - REDIS_DB_CHANNEL=${REDIS_DB_CHANNEL}
+      - REDIS_DB_CELERY=${REDIS_DB_CELERY}
+
+  celery:
+    container_name: celery-worker
+    build:
+      context: .
+      dockerfile: deployments/${ENVIRON}/Dockerfile
+    depends_on:
+      - my-redis
+      - chat-app
+    volumes:
+      - .:/usr/src/app
+    environment: *shared_env
+    command: ["celery", "-A", "chat_connect", "worker", "--loglevel=info", "--concurrency=4"]
+
+  celery-beat:
+    container_name: celery-beat
+    build:
+      context: .
+      dockerfile: deployments/${ENVIRON}/Dockerfile
+    depends_on:
+      - my-redis
+      - chat-app
+      - celery
+    volumes:
+      - .:/usr/src/app
+    environment: *shared_env
+    command: ["celery", "-A", "chat_connect", "beat", "--loglevel=info", "--scheduler=django_celery_beat.schedulers.DatabaseScheduler"]
+
+volumes:
+  db_data:
+
 ```
 
 ## Environment Variables
 
 These environment variables should be defined in a `.env` file:
-```
+```makefile
 SECRET_KEY=<secret-key>
+MYSQL_USER=<mysql-username>
+MYSQL_PASSWORD=<mysql-password>
+MYSQL_ROOT_PASSWORD=<mysql-root-password>
 REDIS_PROTOCOL=<redis-protocol>
-REDIS_HOST=<redis-host>
-REDIS_PORT=<redis-port>
-REDIS_PASSWORD=<your-secret-password>
-REDIS_DB=1
-ALLOWED_HOSTS=localhost,127.0.0.1
+REDIS_PASSWORD=<redis-password>
+DJANGO_REDIS_CACHE_DB=<redis-cache-db-index>
+REDIS_DB_CHANNEL=<redis-channel-db-index>
+REDIS_DB_CELERY=<redis-celery-db-index>
 ENVIRON=<development/production>
 ```
 
 ## Running the application
+
+To start all services:
 
 ```bash
 docker-compose up --no-cache
