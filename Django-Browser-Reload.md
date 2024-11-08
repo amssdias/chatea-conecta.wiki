@@ -34,9 +34,9 @@ if settings.DEBUG:
 The browser reload script is included in the base HTML template, typically `base.html`:
 
 ```html
-{% if settings.DEBUG %}
-    <script src="{% url 'django_browser_reload:reload' %}"></script>
-{% endif %}
+{% load django_browser_reload %}
+
+{% django_browser_reload_script %}
 ```
 
 ## Enabling/Disabling Django Browser Reload
