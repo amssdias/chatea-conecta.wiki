@@ -247,7 +247,7 @@ AWS_SECRET_ACCESS_KEY=<aws-secret-access-key>
 To start all services:
 
 ```bash
-docker-compose up --no-cache
+docker-compose -f docker-compose.dev.yml up --no-cache
 ```
 
 ## Build only one service
