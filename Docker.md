@@ -237,6 +237,9 @@ DJANGO_REDIS_CACHE_DB=<redis-cache-db-index>
 REDIS_DB_CHANNEL=<redis-channel-db-index>
 REDIS_DB_CELERY=<redis-celery-db-index>
 ENVIRON=<development/production>
+CSRF_TRUSTED_ORIGINS=<trusted,origins>
+AWS_ACCESS_KEY_ID=<aws-access-key-id>
+AWS_SECRET_ACCESS_KEY=<aws-secret-access-key>
 ```
 
 ## Running the application
