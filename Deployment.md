@@ -1,0 +1,52 @@
+## 1. Connect to the Remote Server
+To access the remote server, use ssh:
+```
+ssh username@your-server-ip
+```
+Replace:
+- `username` with your server's username.
+- `your-server-ip` with your server's public IP address.
+
+## 2. Navigate to the Project Directory
+Once connected, navigate to the directory where your project is located:
+```
+cd /var/www/your-project-name
+```
+Ensure you’re in the correct path by listing the files:
+```
+ls
+```
+You should see your project files, including the `docker-compose.prod.yml`.
+
+## 3. Pull the Latest Code
+Update the codebase to the latest version from your Git repository:
+```
+git pull origin master
+```
+Replace main with your branch name if it’s different.
+
+## 4. Relaunch Docker-Compose
+Rebuild and restart the Docker containers to reflect the latest changes:
+```
+sudo docker-compose down
+sudo docker-compose up -d
+```
+This will:
+- Stop the existing containers.
+- Rebuild and relaunch the updated containers in the background.
+
+## 5. Run collectstatic (If Needed)
+If static files have been updated, enter the Django app container to collect them:
+
+1. Access the Django app container:
+```
+sudo docker exec -it chat-app /bin/bash
+```
+Run the collectstatic command:
+```
+python manage.py collectstatic --noinput
+```
+Exit the container:
+```
+exit
+```
