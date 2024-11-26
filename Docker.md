@@ -260,5 +260,5 @@ docker-compose build chat-app
 ## Rebuild All Services and Force Recreate Containers:
 
 ```bash
-docker-compose up --build --force-recreate
+docker-compose -f docker-compose.prod.yml up --build -d --force-recreate
 ```
