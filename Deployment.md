@@ -50,3 +50,7 @@ Exit the container:
 ```
 exit
 ```
+
+## Notes
+These steps assume you’ve already set up your .env file and SSL certificates. If these steps haven’t been completed, see the Extras section for more details.
+Always test the application after deployment to ensure everything is working as expected.
