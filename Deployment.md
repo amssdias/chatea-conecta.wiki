@@ -28,12 +28,13 @@ Replace main with your branch name if it’s different.
 ## 4. Relaunch Docker-Compose
 Rebuild and restart the Docker containers to reflect the latest changes:
 ```
-sudo docker-compose down
-sudo docker-compose up -d
+sudo docker-compose -f docker-compose.prod.yml up --build -d
 ```
+
 This will:
-- Stop the existing containers.
-- Rebuild and relaunch the updated containers in the background.
+- Use the `docker-compose.prod.yml` configuration file.
+- Build updated Docker images if needed.
+- Launch the containers in detached mode.
 
 ## 5. Run collectstatic (If Needed)
 If static files have been updated, enter the Django app container to collect them:
