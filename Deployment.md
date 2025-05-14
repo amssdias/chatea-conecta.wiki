@@ -1,3 +1,15 @@
+# 🚀 Automated Deployment Available
+
+This project already supports automated deployment via a GitHub Actions workflow. You can trigger it manually from the "Actions" tab in GitHub by selecting the 🚀 Deploy to VPS job. It allows you to:
+
+Pull the latest code from the specified branch.
+
+Rebuild and restart Docker containers.
+
+Optionally run database migrations, clear Redis, and collect static files.
+
+Manual steps below are still documented in case you need to do it manually or debug the process.
+
 ## 1. Connect to the Remote Server
 To access the remote server, use ssh:
 ```
@@ -55,3 +67,23 @@ exit
 ## Notes
 These steps assume you’ve already set up your .env file and SSL certificates. If these steps haven’t been completed, see the Extras section for more details.
 Always test the application after deployment to ensure everything is working as expected.
+
+## 🔧 About the GitHub Deployment Workflow
+
+The GitHub workflow (🚀 Deploy to VPS) uses appleboy/ssh-action to remotely connect to the server and execute the deployment steps automatically. It does the following:
+
+- Connects to the VPS via SSH using your saved GitHub Secrets.
+- Navigates to the project directory.
+- Pulls the latest code from the master branch (or any other you specify).
+- Rebuilds the Docker containers and restarts the services.
+- Runs compilemessages automatically.
+- Restarts NGINX at the end.
+
+Optionally:
+
+- Runs **collectstatic** if selected.
+- **Clears the Redis** database if selected.
+- Applies **database migrations** if selected.
+
+You can customize whether to run collectstatic, migrate, or clear Redis by selecting the corresponding checkboxes when dispatching the workflow manually in GitHub.
+
