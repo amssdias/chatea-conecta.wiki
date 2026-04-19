@@ -5,7 +5,7 @@ This space contains the main technical documentation for setting up, running, an
 
 ## Pages Index
 
-- [Installation](./installation)  
+- [Installation](./Installation-Guide)  
   Steps required to set up the project locally and run it for development.
 
 - [Docker](./docker)  
