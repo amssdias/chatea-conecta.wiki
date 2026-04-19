@@ -8,22 +8,22 @@ This space contains the main technical documentation for setting up, running, an
 - [Installation](./Installation-Guide)  
   Steps required to set up the project locally and run it for development.
 
-- [Docker](./docker)  
+- [Docker](./Docker)  
   Information about Docker, Docker Compose, containers, and local service orchestration.
 
-- [Celery](./celery)  
+- [Celery](./Celery)  
   Notes about background tasks, workers, and asynchronous processing in the project.
 
-- [Translations](./translations)  
+- [Translations](./Translations)  
   Documentation related to translation management and multilingual support.
 
-- [Deployment](./deployment)  
+- [Deployment](./Deployment)  
   Instructions and notes for deploying the application to a server or production environment.
 
-- [Django Browser Reload](./django-browser-reload)  
+- [Django Browser Reload](./Django-Browser-Reload)  
   Setup and usage details for browser auto-reload during development.
 
-- [Ngrok](./ngrok)  
+- [Ngrok](./Ngrok)  
   Guide for exposing the local project to the internet for testing or external integrations.
 
 ## Purpose
