@@ -223,24 +223,6 @@ volumes:
 
 ```
 
-## Environment Variables
-
-These environment variables should be defined in a `.env` file:
-```makefile
-SECRET_KEY=<secret-key>
-MYSQL_USER=<mysql-username>
-MYSQL_PASSWORD=<mysql-password>
-MYSQL_ROOT_PASSWORD=<mysql-root-password>
-REDIS_PROTOCOL=<redis-protocol>
-REDIS_PASSWORD=<redis-password>
-DJANGO_REDIS_CACHE_DB=<redis-cache-db-index>
-REDIS_DB_CHANNEL=<redis-channel-db-index>
-REDIS_DB_CELERY=<redis-celery-db-index>
-ENVIRON=<development/production>
-CSRF_TRUSTED_ORIGINS=<trusted,origins>
-AWS_ACCESS_KEY_ID=<aws-access-key-id>
-AWS_SECRET_ACCESS_KEY=<aws-secret-access-key>
-```
 
 ## Running the application
 
