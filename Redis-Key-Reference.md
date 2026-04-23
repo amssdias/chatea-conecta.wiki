@@ -5,8 +5,6 @@
 - All usernames stored in Redis are normalized to **lowercase** for consistency and case-insensitive lookups.
 - The original username casing is preserved separately and can be retrieved through the user ID mapping.
 
----
-
 ## Username Storage
 
 ### `REDIS_ALL_USERNAMES_KEY = f"{REDIS_NAMESPACE}:users:usernames"`
@@ -29,7 +27,6 @@ Stores a Redis **set** containing all usernames currently tracked by the chat sy
 - This key only stores usernames in lowercase
 - It should not be used to recover the original display version of the username
 
----
 
 ## Username / User ID Mapping
 
@@ -42,7 +39,6 @@ Stores the **real username** associated with a given user ID.
 - Preserves the original username format
 - Allows recovering the display name from the internal user ID
 
----
 
 ### `USERNAME_TO_UUID_KEY = f"{REDIS_NAMESPACE}:user:username:{username}"`
 
@@ -57,7 +53,6 @@ Stores the mapping from a normalized username to its corresponding user ID / UUI
 
 - Since usernames are normalized, the `username` part used in this key should be treated as lowercase
 
----
 
 ## User Notification Group
 
@@ -80,7 +75,6 @@ This group is used to deliver direct notifications to a user, especially for pri
 
 This group acts as an intermediate communication channel before the actual private chat room is used.
 
----
 
 ## Celery Task Lock
 
@@ -102,7 +96,6 @@ Only one `send_random_messages` task should run at a time.
 
 Without this key, multiple users joining at nearly the same time could trigger multiple Celery tasks, causing duplicated message sending and inconsistent behavior.
 
----
 
 ## Active Users Flag
 
@@ -125,7 +118,6 @@ Provides a quick way to know if the chat has any connected users without needing
 
 This key is useful for quickly deciding whether background processes, such as random bot messaging, should continue running.
 
----
 
 ## Private Chat Group Name
 
@@ -160,7 +152,6 @@ Example:
 - Both user IDs must be placed consistently to avoid generating different group names for the same pair of users
 - If ordering is not enforced, the same private chat could accidentally generate two different group names
 
----
 
 ## Summary
 
