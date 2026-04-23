@@ -14,4 +14,4 @@
 - [Deployment](./Deployment)
 
 ## 🧠 Architecture
-- [Redis Keys and Chat State](./Redis-Keys-and-Chat-State)
+- [Redis Keys and Chat State](./Redis-Keys-Reference)
