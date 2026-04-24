@@ -9,6 +9,7 @@
 - [Celery](./Celery)
 - [Translations](./Translations)
 - [Django Browser Reload](./Django-Browser-Reload)
+- [Username Rules](./Username-Rules)
 
 ## 🚀 Deployment
 - [Deployment](./Deployment)
