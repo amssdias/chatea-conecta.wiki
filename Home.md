@@ -27,6 +27,10 @@ This space contains the main technical documentation for setting up, running, an
 - [Django Browser Reload](./Django-Browser-Reload)  
   Setup and usage details for browser auto-reload during development.
 
+- [Username Rules](./Username-Rules)  
+  Rules applied when a user enters the chat, including allowed characters, length limits, and examples of valid and invalid usernames.
+
+
 ### Deployment
 
 - [Deployment](./Deployment)  
