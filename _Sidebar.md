@@ -11,6 +11,9 @@
 - [Django Browser Reload](./Django-Browser-Reload)
 - [Username Rules](./Username-Rules)
 
+## 💳 Payments and Subscriptions
+- [Stripe Subscription & Checkout Integration](./Stripe-Subscription-and-Checkout-Integration)
+
 ## 🚀 Deployment
 - [Deployment](./Deployment)
 
