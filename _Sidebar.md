@@ -10,6 +10,7 @@
 - [Translations](./Translations)
 - [Django Browser Reload](./Django-Browser-Reload)
 - [Username Rules](./Username-Rules)
+- [Email Notifications](./email-notifications)
 
 ## 💳 Payments and Subscriptions
 - [Stripe Subscription & Checkout Integration](./Stripe-Subscription-and-Checkout-Integration)
