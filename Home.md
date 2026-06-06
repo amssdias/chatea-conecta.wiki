@@ -30,7 +30,8 @@ This space contains the main technical documentation for setting up, running, an
 - [Username Rules](./Username-Rules)  
   Rules applied when a user enters the chat, including allowed characters, length limits, and examples of valid and invalid usernames.
 
-
+- [Email Notifications](./email-notifications)
+  All emails sent
 ### Deployment
 
 - [Deployment](./Deployment)  
